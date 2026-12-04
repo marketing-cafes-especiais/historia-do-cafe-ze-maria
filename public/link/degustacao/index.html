@@ -52,6 +52,7 @@ h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:22px}
 footer{text-align:center;font-size:12px;color:#4A5068;padding-top:8px}
 a:focus-visible{outline:3px solid #E39A62;outline-offset:3px}
 [hidden]{display:none!important}
+.item.fade{opacity:.6;-webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);mask-image:linear-gradient(to bottom,#000 35%,transparent 100%);pointer-events:none}
 </style>
 </head>
 <body>
@@ -146,8 +147,10 @@ carregarAgenda("agenda.js", function () {
     document.getElementById("hoje").appendChild(c);
   });
 
+  // Enquanto houver degustação hoje, mostra só a próxima data, apagada. O resto entra quando a última de hoje acabar.
+  if (deHoje.length) { depois = depois.slice(0, 1); document.getElementById("t-prox").textContent = "Próxima degustação"; }
   depois.forEach(function (d) {
-    var c = el("article", "item");
+    var c = el("article", deHoje.length ? "item fade" : "item");
     if (d.foto) { var i = el("img"); i.alt = ""; i.loading = "lazy"; i.src = d.foto; c.appendChild(i); } else { c.style.paddingLeft = "14px"; }
     var b = el("div", "corpo");
     var dt = quando(d);
