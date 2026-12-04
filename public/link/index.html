@@ -421,10 +421,11 @@ function carregarAgenda(url, pronto) {
 carregarAgenda("degustacao/agenda.js", function () {
   var lista = window.DEGUSTACOES || [], agora = new Date();
   function fim(d) { var p = d.data.split("-"), t = (d.fim || "23:59").split(":"); return new Date(+p[0], +p[1] - 1, +p[2], +t[0], +t[1]); }
-  function ini(d) { var p = d.data.split("-"), t = d.inicio.split(":"); return new Date(+p[0], +p[1] - 1, +p[2], +t[0], +t[1]); }
+  function ini(d) { var p = d.data.split("-"), t = (d.inicio || "13:00").split(":"); return new Date(+p[0], +p[1] - 1, +p[2], +t[0], +t[1]); }
   var futuras = lista.filter(function (d) { return fim(d) > agora; });
   if (!futuras.length) { document.getElementById("degust-sub").textContent = "Próximas datas em breve"; return; }
   var hoje = futuras.filter(function (d) { var x = ini(d); return x.toDateString() === agora.toDateString(); });
+  hoje.sort(function (a, b) { return ini(a) - ini(b); });
   if (hoje.length) document.getElementById("degust-sub").textContent = "Hoje: " + hoje[0].local;
 });
 </script>
